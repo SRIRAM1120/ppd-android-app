@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#070C16"
+        android:pathData="M100,100m-90,0a90,90 0,1 1,180 0a90,90 0,1 1,-180 0" />
+
+    <!-- DNA Strand 1 -->
+    <path
+        android:strokeColor="#00D1A0"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M60,40C80,40 120,80 140,80C160,80 160,120 140,120C120,120 80,160 60,160" />
+
+    <!-- DNA Strand 2 -->
+    <path
+        android:strokeColor="#00D1A0"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.5"
+        android:pathData="M140,40C120,40 80,80 60,80C40,80 40,120 60,120C80,120 120,160 140,160" />
+
+    <!-- Connection Bars -->
+    <path
+        android:strokeColor="#00D1A0"
+        android:strokeWidth="2"
+        android:pathData="M85,60 L115,60 M100,100 L100,100 M85,140 L115,140" />
+
+    <!-- Nodes -->
+    <path
+        android:fillColor="#00D1A0"
+        android:pathData="M60,40m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M140,80m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M60,160m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#00D1A0"
+        android:pathData="M140,40m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M60,80m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M140,160m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

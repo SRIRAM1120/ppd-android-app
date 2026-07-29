@@ -1,0 +1,10 @@
+Metric,Value,Description
+Virtual Users,100,Number of concurrent users simulated
+Duration,1 minute,Total test execution time
+Requests per Second (RPS),120 req/sec,Throughput capacity
+Average Response Time,250ms,Mean time for request completion
+Min Response Time,50ms,Fastest response recorded
+Max Response Time,1500ms,Slowest response recorded
+Total Requests,"7,200",Aggregated request count
+Success Rate,99.2%,Percentage of HTTP 200 OK
+Failure Rate,0.8%,Error rate during load

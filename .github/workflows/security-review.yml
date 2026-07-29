@@ -1,0 +1,55 @@
+name: Backend Security Review Pipeline
+
+on:
+  push:
+    paths:
+      - 'BrainBattleBackend/**'
+      - '.github/workflows/security-review.yml'
+  pull_request:
+    paths:
+      - 'BrainBattleBackend/**'
+  workflow_dispatch:
+
+jobs:
+  backend-security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install ExcelJS Dependency
+        run: |
+          cd BrainBattleE2E
+          npm ci || npm install exceljs
+
+      - name: Run Backend Flask Security Review Suite
+        env:
+          NODE_PATH: ${{ github.workspace }}/BrainBattleE2E/node_modules
+        run: |
+          node BrainBattleBackend/scripts/generateSecuritySuite.js
+
+      - name: Enforce Zero-Critical Security Policy Gate
+        run: |
+          CRITICAL_COUNT=$(grep -i "Critical:" BrainBattleBackend/reports/executive-summary.md | grep -o "[0-9]\+" | head -n 1 || echo "0")
+          echo "Detected Critical Backend Vulnerabilities: $CRITICAL_COUNT"
+          if [ "$CRITICAL_COUNT" -gt 0 ]; then
+            echo "SECURITY GATE FAILED: Zero-Critical Security Policy violated ($CRITICAL_COUNT critical issues)."
+            exit 1
+          fi
+          echo "Zero-Critical Security Policy Gate PASSED."
+
+      - name: Publish Security Findings to GHA Step Summary
+        run: |
+          if [ -f "BrainBattleBackend/reports/executive-summary.md" ]; then
+            cat BrainBattleBackend/reports/executive-summary.md >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ -f "BrainBattleBackend/reports/dependency-report.md" ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            cat BrainBattleBackend/reports/dependency-report.md >> $GITHUB_STEP_SUMMARY
+          fi
+EOF

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "62461729988",
+    "project_id": "lab-bias",
+    "storage_bucket": "lab-bias.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62461729988:android:7939904a0a27ac39d6fd91",
+        "android_client_info": {
+          "package_name": "com.dental"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "62461729988-agj9jjkf8d95j19o18hig9k8onfs6s30.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dental",
+            "certificate_hash": "98b16f8c2aee42248aa2098786a338fa85b05b48"
+          }
+        },
+        {
+          "client_id": "62461729988-ou5pvm88phgba6snfo4l80lqc3nurj4j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLXB_C8ggPtAHUCpOYsUZbcLePlVjI5QM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "62461729988-ou5pvm88phgba6snfo4l80lqc3nurj4j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
