@@ -19,3 +19,10 @@ ui-debug.log
 .cxx
 local.properties
 node_modules/
+
+# Android APK/AAB files
+*.apk
+*.aab
+
+# Generated artifacts
+artifacts/
