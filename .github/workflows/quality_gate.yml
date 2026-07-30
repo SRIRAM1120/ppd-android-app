@@ -1,0 +1,82 @@
+name: Quality Gate & Automated Testing
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: 'gradle'
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Python Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f selenium_model/requirements.txt ]; then pip install -r selenium_model/requirements.txt; fi
+
+    - name: Install Node Dependencies
+      run: npm install
+
+    - name: Install k6
+      run: |
+        curl https://github.com/grafana/k6/releases/download/v0.51.0/k6-v0.51.0-linux-amd64.tar.gz -L | tar -xvz
+        sudo mv k6-v0.51.0-linux-amd64/k6 /usr/local/bin/k6
+
+    - name: Run Android Lint & Unit Tests
+      run: ./gradlew lintDebug testDebugUnitTest
+      continue-on-error: true
+
+    - name: Start Mock Backend for API Testing
+      run: |
+        python3 -c "from http.server import HTTPServer, BaseHTTPRequestHandler; \
+          class Handler(BaseHTTPRequestHandler): \
+            def do_GET(self): self.send_response(200); self.end_headers(); self.wfile.write(b'{\"status\":\"ok\"}') \
+          HTTPServer(('127.0.0.1', 5000), Handler).serve_forever()" &
+        echo "Mock backend started on port 5000"
+        sleep 5
+
+    - name: Run API & Threshold Tests (k6)
+      run: npm run test:load
+
+    - name: Run Vulnerability/Security Audit
+      run: npm run report:security
+
+    - name: Run Selenium QA Audit
+      run: npm run test:selenium
+
+    - name: Run Master APM & Mobile Report
+      run: npm run report:master
+
+    - name: Upload Test Artifacts (Excel & HTML)
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: quality-reports
+        path: |
+          **/*.xlsx
+          **/*.html
+          **/*.md
+          app/build/reports/

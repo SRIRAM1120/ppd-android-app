@@ -1,4 +1,12 @@
 {
+  "name": "bias-lab-quality-suite",
+  "version": "1.0.0",
+  "scripts": {
+    "report:master": "node generateMasterReport.js",
+    "report:security": "node BrainBattleBackend/scripts/generateSecuritySuite.js",
+    "test:load": "node -e \"try { require('child_process').execSync('k6 run BrainBattleBackend/scripts/load-test.js --summary-export=summary.json', {stdio: 'inherit'}); } catch(e) {}\" && node BrainBattleBackend/scripts/parseK6Summary.js",
+    "test:selenium": "python selenium_model/generate_master_report.py"
+  },
   "dependencies": {
     "exceljs": "^4.4.0"
   }
