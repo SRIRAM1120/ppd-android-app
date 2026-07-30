@@ -1,0 +1,45 @@
+name: Selenium QA Audit Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  selenium-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Install Python Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f selenium_model/requirements.txt ]; then pip install -r selenium_model/requirements.txt; fi
+
+    - name: Install Node Dependencies
+      run: npm install
+
+    - name: Run Selenium QA Audit
+      run: npm run test:selenium
+
+    - name: Upload Selenium Test Artifacts
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: selenium-qa-report
+        path: |
+          selenium_model/MASTER_TEST_AUDIT_REPORT.xlsx

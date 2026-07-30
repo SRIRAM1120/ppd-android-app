@@ -1,0 +1,37 @@
+name: APM & Mobile E2E Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  apm-mobile-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Install Node Dependencies
+      run: npm install
+
+    - name: Run APM & Mobile E2E Report
+      run: npm run report:master
+
+    - name: Upload APM & Mobile Test Artifacts
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: apm-mobile-report
+        path: |
+          MASTER_TEST_RESULTS.xlsx
+          TEST_DASHBOARD.html
+          **/*.md
